@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bạc (Silver - Ag 47) | Đỉnh Cao Dẫn Điện & Phản Xạ Quang Học</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090b10',
+                        slateDeep: '#10141f',
+                        silver: {
+                            50: '#f8fafc',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                        },
+                        ice: {
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn & hiệu ứng xuất hiện mượt mà */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090b10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hiệu ứng ánh bạc lướt qua thẻ nguyên tố */
+        @keyframes silverShimmer {
+            0% { transform: translateX(-140%) rotate(25deg); }
+            100% { transform: translateX(240%) rotate(25deg); }
+        }
+        .silver-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 0;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.14), transparent);
+            animation: silverShimmer 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-silver-200 font-sans antialiased selection:bg-ice-400 selection:text-obsidian overflow-x-hidden">
+
+    <!-- Thanh điều hướng cố định Glassmorphism -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo Nguyên tố Ag -->
+                <a href="#tong-quan" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-silver-50 via-silver-300 to-silver-500 p-[1px] shadow-lg shadow-ice-400/10 group-hover:shadow-ice-400/30 transition-all">
+                        <div class="w-full h-full bg-slateDeep rounded-xl flex flex-col items-center justify-center leading-none">
+                            <span class="text-[10px] font-mono text-ice-400 font-semibold">47</span>
+                            <span class="text-base font-extrabold text-silver-50 tracking-tight">Ag</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-silver-50 tracking-wide text-lg">BẠC • SILVER</span>
+                            <span class="hidden lg:inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-silver-400 border border-white/10">Argentum</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Menu điều hướng Desktop -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium text-silver-300">
+                    <a href="#tong-quan" class="hover:text-silver-50 transition-colors">Tổng quan</a>
+                    <a href="#thong-so" class="hover:text-silver-50 transition-colors">Thông số</a>
+                    <a href="#mo-hinh-3d" class="hover:text-ice-400 text-silver-50 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-ice-400 animate-ping"></span>
+                        Mô hình 3D
+                    </a>
+                    <a href="#lich-su" class="hover:text-silver-50 transition-colors">Lịch sử</a>
+                    <a href="#tinh-chat" class="hover:text-silver-50 transition-colors">Tính chất</a>
+                    <a href="#ung-dung" class="hover:text-silver-50 transition-colors">Ứng dụng & Kinh tế</a>
+                </nav>
+
+                <!-- Nút hành động nhanh -->
+                <div class="flex items-center gap-2">
+                    <a href="#mo-hinh-3d" class="px-3.5 py-2 rounded-xl bg-ice-400/15 hover:bg-ice-400/25 text-ice-300 border border-ice-400/30 text-xs font-semibold transition-all">
+                        Khám phá 3D
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. PHẦN HERO (MỞ ĐẦU) -->
+    <section id="tong-quan" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Hào quang ánh bạc và xanh băng nền -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-silver-200/15 via-ice-400/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Nội dung giới thiệu bên trái -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-silver-300">
+                        <span class="w-2 h-2 rounded-full bg-ice-400"></span>
+                        <span>Nhóm 11 • Chu kỳ 5 • Kim loại chuyển tiếp (Khối d)</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-silver-50 leading-[1.15]">
+                        Bạc — <span class="bg-gradient-to-r from-silver-50 via-silver-300 to-ice-400 bg-clip-text text-transparent">Silver (Ag)</span>
+                        <span class="block text-xl sm:text-2xl lg:text-3xl font-normal text-silver-400 mt-3 leading-snug">
+                            Nhà Vô Địch Tuyệt Đối Về Dẫn Điện, Dẫn Nhiệt & Phản Xạ Quang Học
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-silver-300 leading-relaxed max-w-2xl">
+                        Với cấu hình electron độc đáo <span class="font-mono text-ice-300">[Kr] 4d¹⁰ 5s¹</span> sở hữu một electron hóa trị tự do cực kỳ linh động, Bạc giữ kỷ lục là <strong>kim loại dẫn điện tốt nhất</strong>, <strong>dẫn nhiệt cao nhất</strong> và đạt <strong>độ phản xạ ánh sáng khả kiến ~95–98%</strong> cao nhất trong tất cả các nguyên tố trên Trái Đất.
+                    </p>
+
+                    <!-- 3 Thẻ kỷ lục vật lý -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl pt-1">
+                        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
+                            <div class="text-lg sm:text-2xl font-mono font-bold text-ice-400">#1 Điện</div>
+                            <div class="text-xs text-silver-400 mt-1">6.30 × 10⁷ S/m</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
+                            <div class="text-lg sm:text-2xl font-mono font-bold text-silver-50">#1 Nhiệt</div>
+                            <div class="text-xs text-silver-400 mt-1">429 W/(m·K)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
+                            <div class="text-lg sm:text-2xl font-mono font-bold text-ice-300">95–98%</div>
+                            <div class="text-xs text-silver-400 mt-1">Phản xạ ánh sáng</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#mo-hinh-3d" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-silver-50 via-silver-200 to-ice-300 text-obsidian font-bold text-sm shadow-lg shadow-ice-400/20 hover:shadow-ice-400/40 hover:scale-[1.02] transition-all">
+                            Tương Tác Nguyên Tử 3D & Tinh Thể
+                        </a>
+                        <a href="#thong-so" class="px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-silver-50 font-semibold text-sm border border-white/15 transition-all">
+                            Bảng Thông Số Kỹ Thuật
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Thẻ Nguyên Tố Bảng Tuần Hoàn Chuẩn Xác bên phải -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-silver-200/35 via-ice-400/20 to-transparent p-[1px] shadow-2xl shadow-ice-400/10">
+                        <div class="rounded-3xl bg-slateDeep/90 backdrop-blur-2xl p-8 relative overflow-hidden silver-shimmer">
+                            <!-- Ánh sáng trang trí -->
+                            <div class="absolute -top-24 -right-24 w-56 h-56 bg-ice-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs font-mono uppercase tracking-widest text-silver-400">Số Hiệu Nguyên Tử</span>
+                                    <div class="text-5xl font-mono font-extrabold text-silver-50 mt-1">47</div>
+                                </div>
+                                <!-- Phân bố 5 lớp electron: 2, 8, 18, 18, 1 -->
+                                <div class="text-right font-mono text-xs text-silver-300 space-y-1 bg-obsidian/70 px-3.5 py-2.5 rounded-xl border border-white/10">
+                                    <div>K: 2</div>
+                                    <div>L: 8</div>
+                                    <div>M: 18</div>
+                                    <div>N: 18</div>
+                                    <div class="text-ice-400 font-bold">O: 1 (5s¹)</div>
+                                </div>
+                            </div>
+
+                            <div class="my-8 text-center">
+                                <div class="text-8xl font-extrabold tracking-tighter bg-gradient-to-b from-silver-50 via-silver-200 to-silver-400 bg-clip-text text-transparent select-none drop-shadow">
+                                    Ag
+                                </div>
+                                <div class="text-xl font-bold text-silver-50 tracking-widest uppercase mt-2">Bạc • Silver</div>
+                                <div class="text-xs text-silver-400 mt-1 font-mono">Tiếng Latin: <em class="text-ice-300">Argentum</em> ("Trắng sáng")</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/10 text-xs">
+                                <div class="bg-white/[0.04] p-3 rounded-xl border border-white/5">
+                                    <span class="text-silver-400 block">Nguyên tử khối</span>
+                                    <span class="font-mono font-bold text-silver-50 text-sm">107.8682 u</span>
+                                </div>
+                                <div class="bg-white/[0.04] p-3 rounded-xl border border-white/5">
+                                    <span class="text-silver-400 block">Cấu hình electron</span>
+                                    <span class="font-mono font-bold text-ice-400 text-sm">[Kr] 4d¹⁰ 5s¹</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BẢNG THÔNG SỐ KỸ THUẬT CHUẨN XÁC -->
+    <section id="thong-so" class="py-20 border-t border-white/10 bg-slateDeep/40 reveal-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-ice-400">01 / Dữ Liệu Khoa Học Chuẩn Xác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-silver-50 mt-2">Bảng Thông Số Kỹ Thuật Nguyên Tố Bạc</h2>
+                <p class="text-silver-400 mt-2 max-w-2xl">Tổng hợp các hằng số vật lý, nhiệt động lực học, cấu trúc tinh thể và thành phần đồng vị bền tự nhiên của Bạc (Ag).</p>
+            </div>
+
+            <!-- 4 Thẻ chỉ số cốt lõi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-ice-400/40 transition-all">
+                    <div class="text-xs text-silver-400 uppercase tracking-wider">Mật độ (Khối lượng riêng)</div>
+                    <div class="text-3xl font-mono font-bold text-silver-50 mt-2">10.49 <span class="text-base font-normal text-silver-400">g/cm³</span></div>
+                    <div class="text-xs text-silver-400 mt-2">Ở 20 °C • Khi nóng chảy: 9.32 g/cm³</div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-ice-400/40 transition-all">
+                    <div class="text-xs text-silver-400 uppercase tracking-wider">Điểm nóng chảy</div>
+                    <div class="text-3xl font-mono font-bold text-silver-50 mt-2">961.78 <span class="text-base font-normal text-silver-400">°C</span></div>
+                    <div class="text-xs text-silver-400 mt-2">1234.93 K • Nhiệt nóng chảy 11.28 kJ/mol</div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-ice-400/40 transition-all">
+                    <div class="text-xs text-silver-400 uppercase tracking-wider">Điểm sôi</div>
+                    <div class="text-3xl font-mono font-bold text-silver-50 mt-2">2,162 <span class="text-base font-normal text-silver-400">°C</span></div>
+                    <div class="text-xs text-silver-400 mt-2">2435 K • Nhiệt hóa hơi 254 kJ/mol</div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/[0.03] border border-ice-400/25 hover:border-ice-400/50 transition-all">
+                    <div class="text-xs text-ice-300 uppercase tracking-wider">Độ dẫn điện (20 °C)</div>
+                    <div class="text-2xl sm:text-3xl font-mono font-bold text-ice-400 mt-2">6.30 × 10⁷ <span class="text-sm font-normal text-silver-300">S/m</span></div>
+                    <div class="text-xs text-silver-300 mt-2">Cao nhất mọi kim loại ở nhiệt độ phòng</div>
+                </div>
+            </div>
+
+            <!-- Bảng chi tiết 2 cột -->
+            <div class="rounded-3xl bg-white/[0.02] border border-white/10 overflow-hidden backdrop-blur-md">
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
+                    <div class="p-6 sm:p-8 space-y-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-ice-400">Đặc Trưng Nguyên Tử & Hóa Học</h3>
+                        <div class="flex justify-between text-sm py-2.5 border-b border-white/5">
+                            <span class="text-silver-400">Độ âm điện (Thang Pauling)</span>
+                            <span class="font-mono font-semibold text-silver-50">1.93</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2.5 border-b border-white/5">
+                            <span class="text-silver-400">Số oxi hóa phổ biến</span>
+                            <span class="font-mono font-semibold text-ice-300">+1 (đặc trưng), +2, +3</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2.5 border-b border-white/5">
+                            <span class="text-silver-400">Đồng vị bền tự nhiên (1)</span>
+                            <span class="font-mono font-semibold text-silver-50">¹⁰⁷Ag (51.839% — 60 neutron)</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2.5">
+                            <span class="text-silver-400">Đồng vị bền tự nhiên (2)</span>
+                            <span class="font-mono font-semibold text-silver-50">¹⁰⁹Ag (48.161% — 62 neutron)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-ice-400">Cấu Trúc Tinh Thể & Vật Lý</h3>
+                        <div class="flex justify-between text-sm py-2.5 border-b border-white/5">
+                            <span class="text-silver-400">Cấu trúc tinh thể</span>
+                            <span class="font-mono font-semibold text-silver-50">Lập phương tâm diện (FCC)</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2.5 border-b border-white/5">
+                            <span class="text-silver-400">Độ dẫn nhiệt (300 K)</span>
+                            <span class="font-mono font-semibold text-ice-300">429 W/(m·K) (Cao nhất)</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2.5 border-b border-white/5">
+                            <span class="text-silver-400">Điện trở suất (20 °C)</span>
+                            <span class="font-mono font-semibold text-silver-50">15.87 nΩ·m (Thấp nhất)</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2.5">
+                            <span class="text-silver-400">Hằng số mạng tinh thể / Bán kính</span>
+                            <span class="font-mono font-semibold text-silver-50">a = 408.53 pm / 144 pm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KHU VỰC TƯƠNG TÁC 3D BẰNG HTML5 CANVAS & JAVASCRIPT THUẦN -->
+    <section id="mo-hinh-3d" class="py-20 border-t border-white/10 relative reveal-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-5">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-ice-400">02 / Phòng Thí Nghiệm Mô Phỏng 3D Trực Quan</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-silver-50 mt-2">Mô Hình Nguyên Tử Ag (47) & Mạng Tinh Thể FCC</h2>
+                    <p class="text-silver-400 mt-2 max-w-2xl">
+                        Kéo chuột hoặc chạm để xoay 360° trong không gian 3 chiều, cuộn chuột để phóng to/thu nhỏ. Chuyển đổi giữa mô hình lớp vỏ electron và mô phỏng dẫn điện / phản xạ photon trên mạng tinh thể Bạc.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ mô hình chính -->
+                <div class="inline-flex p-1.5 rounded-xl bg-white/[0.04] border border-white/10 self-start">
+                    <button id="btn-mode-atom" class="px-4 py-2.5 rounded-lg text-xs font-bold bg-gradient-to-r from-silver-50 to-ice-300 text-obsidian shadow transition-all">
+                        Chế độ 1: Nguyên tử Ag (47e⁻)
+                    </button>
+                    <button id="btn-mode-crystal" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-silver-300 hover:text-silver-50 transition-all">
+                        Chế độ 2: Tinh thể FCC & Dòng điện / Photon
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas 3D Tương Tác -->
+                <div class="lg:col-span-8 rounded-3xl bg-gradient-to-b from-slateDeep to-obsidian border border-white/15 relative overflow-hidden min-h-[460px] sm:min-h-[540px] flex flex-col shadow-2xl">
+                    <!-- Thanh trạng thái góc trên -->
+                    <div class="absolute top-4 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                        <div class="px-3.5 py-1.5 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 text-xs font-mono text-silver-100 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-ice-400"></span>
+                            <span id="sim-badge">MÔ HÌNH NGUYÊN TỬ BẠC (47p, 61n • 2-8-18-18-1)</span>
+                        </div>
+                        <div class="px-3 py-1.5 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 text-xs text-silver-400">
+                            Kéo xoay 360° • Cuộn thu phóng
+                        </div>
+                    </div>
+
+                    <!-- Canvas thuần JS -->
+                    <canvas id="silverCanvas" class="w-full h-full flex-1 cursor-grab active:cursor-grabbing touch-none"></canvas>
+
+                    <!-- Thanh điều khiển tương tác phía dưới Canvas -->
+                    <div class="p-4 bg-obsidian/90 backdrop-blur-md border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="btn-toggle-spin" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-silver-50 border border-white/10 transition-all">
+                                Tạm dừng xoay
+                            </button>
+                            <button id="btn-reset-view" class="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/10 text-xs font-medium text-silver-300 border border-white/10 transition-all">
+                                Đặt lại góc nhìn
+                            </button>
+                            <button id="btn-toggle-orbits" class="px-3.5 py-2 rounded-lg bg-ice-400/15 hover:bg-ice-400/25 text-xs font-medium text-ice-300 border border-ice-400/30 transition-all">
+                                Ẩn quỹ đạo
+                            </button>
+                        </div>
+
+                        <!-- Điều khiển Chế độ 1: Tốc độ quay nguyên tử -->
+                        <div id="controls-atom" class="flex items-center space-x-3 text-xs text-silver-300">
+                            <label for="speedSlider">Tốc độ quay:</label>
+                            <input id="speedSlider" type="range" min="0.1" max="3" step="0.1" value="1" class="w-28 accent-ice-400 cursor-pointer">
+                            <span id="speedValue" class="font-mono text-ice-300 w-8">1.0×</span>
+                        </div>
+
+                        <!-- Điều khiển Chế độ 2: Điện trường / Dòng electron & Phản xạ Photon -->
+                        <div id="controls-crystal" class="hidden flex-1 sm:flex-initial flex flex-wrap items-center gap-3 text-xs">
+                            <div class="inline-flex rounded-lg bg-white/[0.05] p-0.5 border border-white/10">
+                                <button id="submode-electron" class="px-2.5 py-1 rounded-md bg-ice-400 text-obsidian font-bold transition-all">
+                                    Dòng Electron
+                                </button>
+                                <button id="submode-photon" class="px-2.5 py-1 rounded-md text-silver-300 hover:text-white font-medium transition-all">
+                                    Phản Xạ Photon
+                                </button>
+                            </div>
+                            <div id="efield-slider-group" class="flex items-center space-x-2">
+                                <label for="efieldSlider" class="text-ice-300 font-semibold whitespace-nowrap">Điện trường:</label>
+                                <input id="efieldSlider" type="range" min="0" max="100" step="1" value="65" class="w-24 sm:w-28 accent-ice-400 cursor-pointer">
+                                <span id="efieldValue" class="font-mono text-ice-300 w-9 text-right">65%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng giải thích cấu trúc chi tiết bên phải -->
+                <div class="lg:col-span-4 rounded-3xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <!-- Giải thích Chế độ 1: Nguyên tử Bạc -->
+                    <div id="panel-atom-info" class="space-y-5">
+                        <div>
+                            <span class="text-xs font-mono text-ice-400 uppercase">Cấu Trúc Lượng Tử Bạc (Z = 47)</span>
+                            <h3 class="text-xl font-bold text-silver-50 mt-1">Bí Mật Của Electron Hóa Trị 5s¹</h3>
+                            <p class="text-sm text-silver-400 mt-2 leading-relaxed">
+                                Hạt nhân gồm <strong>47 proton</strong> và <strong>61 neutron</strong> (đồng vị ¹⁰⁸Ag trung bình). Bốn lớp bên trong <span class="text-silver-200 font-mono">(2, 8, 18, 18)</span> đã bão hòa hoàn toàn, đẩy electron thứ 47 lên phân lớp <span class="text-ice-400 font-mono font-bold">5s¹</span> nằm xa hạt nhân, chịu lực hút yếu và di chuyển gần như tự do.
+                            </p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5 text-xs">
+                                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Lớp K (n=1)</span>
+                                <span class="font-mono font-semibold text-silver-100">2 electron</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5 text-xs">
+                                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Lớp L (n=2)</span>
+                                <span class="font-mono font-semibold text-silver-100">8 electron</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5 text-xs">
+                                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-silver-200"></span> Lớp M (n=3)</span>
+                                <span class="font-mono font-semibold text-silver-100">18 electron</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5 text-xs">
+                                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-silver-50"></span> Lớp N (n=4 - Bão hòa 4d¹⁰)</span>
+                                <span class="font-mono font-semibold text-silver-100">18 electron</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-ice-400/15 border border-ice-400/35 text-xs">
+                                <span class="flex items-center gap-2 text-ice-300 font-bold"><span class="w-3 h-3 rounded-full bg-ice-400 shadow shadow-ice-400"></span> Lớp O (n=5 - Hóa trị)</span>
+                                <span class="font-mono font-bold text-ice-300">1 electron (5s¹)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Giải thích Chế độ 2: Tinh thể FCC, Dòng điện & Phản xạ Photon -->
+                    <div id="panel-crystal-info" class="space-y-5 hidden">
+                        <div>
+                            <span class="text-xs font-mono text-ice-400 uppercase">Vật Lý Chất Rắn & Quang Học</span>
+                            <h3 class="text-xl font-bold text-silver-50 mt-1">Mạng Tinh Thể FCC & Khí Electron</h3>
+                            <p class="text-sm text-silver-400 mt-2 leading-relaxed">
+                                Các ion dương <span class="text-silver-100 font-mono">Ag⁺</span> sắp xếp chặt khít tại 8 đỉnh và 6 tâm mặt khối lập phương (hệ số xếp chặt 74%). Khi đặt dưới điện trường, "biển" electron tự do 5s¹ trượt qua mạng tinh thể với lực cản tán xạ cực thấp, tạo nên độ dẫn điện vô địch.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-ice-400/10 border border-ice-400/25 space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-silver-300">Mật độ electron tự do:</span>
+                                <span class="font-mono font-bold text-ice-300">5.86 × 10²⁸ e⁻/m³</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-silver-300">Hệ số phản xạ khả kiến:</span>
+                                <span class="font-mono font-bold text-silver-50">95% – 98% (400–700 nm)</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04]">
+                                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-silver-50 to-silver-400 inline-block shrink-0"></span>
+                                <div>
+                                    <div class="font-semibold text-silver-50">Ion lõi Bạc (Ag⁺)</div>
+                                    <div class="text-silver-400">8 đỉnh & 6 tâm mặt lập phương FCC</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04]">
+                                <span class="w-3.5 h-3.5 rounded-full bg-ice-400 shadow shadow-ice-400 inline-block shrink-0"></span>
+                                <div>
+                                    <div class="font-semibold text-ice-300">Electron 5s¹ / Sóng Photon</div>
+                                    <div class="text-silver-400">Chuyển đổi giữa dòng dẫn điện và phản xạ ánh sáng</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 text-xs text-silver-400">
+                        * Thuật toán chiếu phối cảnh 3D thời gian thực bằng HTML5 Canvas & JavaScript thuần.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LỊCH SỬ & KHÁM PHÁ -->
+    <section id="lich-su" class="py-20 border-t border-white/10 bg-slateDeep/40 reveal-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-ice-400">03 / Dòng Chảy Văn Minh Nhân Loại</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-silver-50 mt-2">Lịch Sử Khám Phá & Di Sản Văn Hóa</h2>
+                <p class="text-silver-400 mt-2 max-w-2xl">Là một trong bảy kim loại cổ đại được con người biết đến từ buổi bình minh của nền văn minh luyện kim.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Mốc 1: Thời tiền sử -->
+                <div class="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-bold text-silver-50 mb-4">~3000–4000 TCN</span>
+                        <h3 class="text-lg font-bold text-silver-50 mb-2">Khởi Nguồn Tại Anatolia</h3>
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Các bãi xỉ luyện kim cổ đại tại vùng Anatolia (Thổ Nhĩ Kỳ ngày nay) chứng minh con người đã biết tách Bạc khỏi quặng chì (kỹ thuật Cupellation) từ thiên niên kỷ thứ 4 trước Công nguyên.
+                        </p>
+                    </div>
+                    <div class="text-xs font-mono text-ice-300 pt-3 border-t border-white/10">Ký hiệu Ag ← Latin "Argentum"</div>
+                </div>
+
+                <!-- Mốc 2: Tiền tệ toàn cầu -->
+                <div class="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-ice-400/15 text-xs font-mono font-bold text-ice-300 mb-4">Thế kỷ 7 TCN – TK 19</span>
+                        <h3 class="text-lg font-bold text-silver-50 mb-2">Tiền Tệ Toàn Cầu Đầu Tiên</h3>
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Từ đồng <strong>Drachma</strong> của Hy Lạp cổ đại, đồng <strong>Denarius</strong> của Đế chế La Mã đến đồng <strong>Peso Bạc Tây Ban Nha</strong> (Pieces of Eight) — Bạc đã định hình thương mại xuyên lục địa suốt hơn 2,500 năm.
+                        </p>
+                    </div>
+                    <div class="text-xs font-mono text-silver-400 pt-3 border-t border-white/10">Tiếng Anh cổ: "Seolfor" → Silver</div>
+                </div>
+
+                <!-- Mốc 3: Y học cổ đại -->
+                <div class="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-xs font-mono font-bold text-emerald-300 mb-4">Y Học Cổ Đại</span>
+                        <h3 class="text-lg font-bold text-silver-50 mb-2">Bình Chứa Kháng Khuẩn</h3>
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Hippocrates — cha đẻ của y học hiện đại — đã ghi chép về đặc tính chữa lành vết thương của Bạc. Các vị vua Ba Tư, Hy Lạp và La Mã luôn đựng nước uống và rượu trong bình bạc nguyên chất để giữ tươi lâu, ngăn ngừa dịch bệnh.
+                        </p>
+                    </div>
+                    <div class="text-xs font-mono text-silver-400 pt-3 border-t border-white/10">Hiệu ứng Oligodynamic ion Ag⁺</div>
+                </div>
+
+                <!-- Mốc 4: Cách mạng nhiếp ảnh -->
+                <div class="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-xs font-mono font-bold text-amber-300 mb-4">Thế kỷ 19 – 20</span>
+                        <h3 class="text-lg font-bold text-silver-50 mb-2">Cách Mạng Nhiếp Ảnh</h3>
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Tính nhạy sáng đặc biệt của các muối <strong>Bạc Halide (AgBr, AgCl)</strong> đã khai sinh ra ngành nhiếp ảnh (từ kỹ thuật Daguerreotype năm 1839), điện ảnh phim nhựa và chụp X-quang y tế suốt hơn một thế kỷ.
+                        </p>
+                    </div>
+                    <div class="text-xs font-mono text-silver-400 pt-3 border-t border-white/10">AgBr + Photon (hν) → Ag⁰ + ½Br₂</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TÍNH CHẤT VẬT LÝ & HÓA HỌC NỔI BẬT -->
+    <section id="tinh-chat" class="py-20 border-t border-white/10 reveal-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-ice-400">04 / Bản Chất Vật Lý & Phản Ứng Hóa Học</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-silver-50 mt-2">Tính Chất Vật Lý & Hóa Học Nổi Bật</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Cột trái: Tính chất vật lý kỷ lục -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="p-7 rounded-3xl bg-gradient-to-br from-white/[0.06] to-transparent border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-ice-400">Tính Chất Vật Lý Đỉnh Cao</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-ice-400/15 text-ice-300 font-mono text-xs font-bold">Độ cứng 2.5 – 3.0 Mohs</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-silver-50">Kỷ Lục Dẫn Truyền & Độ Dẻo Siêu Hạng</h3>
+                        <ul class="space-y-3.5 text-sm text-silver-300 leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ice-400 mt-2 shrink-0"></span>
+                                <span><strong>Dẫn điện & Dẫn nhiệt vô địch:</strong> Không có bất kỳ kim loại nào ở nhiệt độ phòng dẫn điện (<span class="font-mono text-silver-50">6.30 × 10⁷ S/m</span>) hay tản nhiệt (<span class="font-mono text-silver-50">429 W/m·K</span>) nhanh hơn Bạc.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ice-400 mt-2 shrink-0"></span>
+                                <span><strong>Phản xạ ánh sáng tối đa:</strong> Bạc đánh bóng phản xạ tới <strong>95–98%</strong> quang phổ ánh sáng khả kiến và hồng ngoại, vượt trội hơn cả Nhôm (~90%) và Rhodium (~80%).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ice-400 mt-2 shrink-0"></span>
+                                <span><strong>Tính dẻo & dễ dát mỏng đứng thứ 2 thế giới (chỉ sau Vàng):</strong> Chỉ <strong>1 gram bạc</strong> nguyên chất có thể kéo thành sợi dây mảnh dài gần <strong>2 km</strong>, hoặc dát thành lá mỏng tới 0.00025 mm.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Tính chất hóa học, Hiện tượng xỉn màu & Kháng khuẩn -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="p-7 rounded-3xl bg-gradient-to-br from-white/[0.06] to-transparent border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-ice-400">Tính Chất Hóa Học & Hiện Tượng Xỉn Màu</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-silver-200 font-mono text-xs font-bold">Kim loại quý bán trơ</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-silver-50">Cơ Chế Tạo Màng Bạc Sunfua (Ag₂S)</h3>
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Bạc hoàn toàn không bị oxy hóa bởi Oxy (O₂) hay nước tinh khiết ở nhiệt độ thường. Tuy nhiên, khi tiếp xúc với vết khí <strong>Hydro Sunfua (H₂S)</strong> hoặc hợp chất lưu huỳnh trong không khí, bề mặt Bạc sẽ phản ứng tạo thành lớp màng <strong>Bạc Sunfua (Ag₂S)</strong> màu đen mờ (hiện tượng xỉn màu - <em>Tarnishing</em>):
+                        </p>
+
+                        <!-- Hộp phương trình hóa học chuẩn xác -->
+                        <div class="p-4 rounded-2xl bg-obsidian/90 border border-ice-400/30 text-center overflow-x-auto">
+                            <code class="font-mono text-sm sm:text-base font-bold text-ice-300 whitespace-nowrap">
+                                4Ag(r) + 2H₂S(k) + O₂(k) &longrightarrow; 2Ag₂S(r, đen) + 2H₂O(l)
+                            </code>
+                        </div>
+
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            <strong>Tính kháng khuẩn tự nhiên:</strong> Các ion <span class="font-mono text-ice-300 font-semibold">Ag⁺</span> giải phóng từ bề mặt bạc có khả năng phá vỡ màng tế bào vi khuẩn, vô hiệu hóa enzyme hô hấp và ngăn cản sự nhân đôi ADN của vi sinh vật mà vẫn an toàn với tế bào người.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ỨNG DỤNG THỰC TIỄN & GIÁ TRỊ KINH TẾ -->
+    <section id="ung-dung" class="py-20 border-t border-white/10 bg-slateDeep/40 reveal-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-ice-400">05 / Công Nghiệp Xanh & Thị Trường Toàn Cầu</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-silver-50 mt-2">Ứng Dụng Thực Tiễn & Giá Trị Kinh Tế</h2>
+                <p class="text-silver-400 mt-2 max-w-2xl">Bạc sở hữu vị thế kép độc nhất: vừa là kim loại quý tích trữ giá trị, vừa là nguyên liệu công nghiệp không thể thiếu của kỷ nguyên năng lượng sạch.</p>
+            </div>
+
+            <!-- Lưới 5 thẻ ứng dụng trực quan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+                <!-- 1. Năng lượng mặt trời -->
+                <div class="p-7 rounded-3xl bg-white/[0.03] border border-ice-400/25 hover:border-ice-400/50 transition-all space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-ice-400/15 text-ice-300 text-xs font-mono font-bold">Động Lực Tăng Trưởng #1</span>
+                    <h3 class="text-xl font-bold text-silver-50">1. Năng Lượng Mặt Trời (Pin Quang Điện)</h3>
+                    <p class="text-sm text-silver-300 leading-relaxed">
+                        Keo dẫn điện Bạc (Silver Paste) được in lên mặt trước và sau của tế bào quang điện Silicon (TOPCon, HJT) để thu thập và dẫn dòng điện sinh ra từ ánh sáng mặt trời với tổn thất điện năng thấp nhất.
+                    </p>
+                </div>
+
+                <!-- 2. Điện tử & Bán dẫn -->
+                <div class="p-7 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-silver-200 text-xs font-mono font-semibold">Vi Điện Tử & AI</span>
+                    <h3 class="text-xl font-bold text-silver-50">2. Điện Tử & Bán Dẫn Cao Cấp</h3>
+                    <p class="text-sm text-silver-300 leading-relaxed">
+                        Có mặt trong hầu hết mọi thiết bị điện tử hiện đại: mạch in PCB, tiếp điểm chuyển mạch, tụ điện gốm đa lớp (MLCC), chip bán dẫn tốc độ cao, trạm phát sóng 5G và hệ thống điện trên xe điện (EV).
+                    </p>
+                </div>
+
+                <!-- 3. Y sinh & Kháng khuẩn -->
+                <div class="p-7 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-mono font-semibold">Công Nghệ Y Sinh</span>
+                    <h3 class="text-xl font-bold text-silver-50">3. Y Sinh & Nano Bạc Kháng Khuẩn</h3>
+                    <p class="text-sm text-silver-300 leading-relaxed">
+                        Băng gạc phủ Nano Bạc điều trị vết bỏng nặng, lớp phủ kháng khuẩn cho ống thông y tế, dụng cụ phẫu thuật, hệ thống lọc nước tinh khiết trên trạm vũ trụ ISS và bệnh viện.
+                    </p>
+                </div>
+
+                <!-- 4. Gương quang học -->
+                <div class="p-7 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-mono font-semibold">Quang Học Vũ Trụ</span>
+                    <h3 class="text-xl font-bold text-silver-50">4. Gương Quang Học & Kính Thiên Văn</h3>
+                    <p class="text-sm text-silver-300 leading-relaxed">
+                        Lớp phủ Bạc bảo vệ (Protected Silver Coating) được ứng dụng trên các kính thiên văn mặt đất cỡ lớn và thiết bị quang phổ chính xác cao nhằm tối đa hóa khả năng thu nhận photon yếu từ vũ trụ sâu.
+                    </p>
+                </div>
+
+                <!-- 5. Trang sức & Tiền xu đầu tư -->
+                <div class="md:col-span-2 lg:col-span-2 p-7 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-mono font-semibold">Tài Sản Tích Trữ & Chế Tác</span>
+                        <h3 class="text-xl font-bold text-silver-50">5. Trang Sức Bạc 925 (Sterling) & Tiền Xu Đầu Tư Bạc 999</h3>
+                        <p class="text-sm text-silver-300 leading-relaxed">
+                            Bạc nguyên chất (99.9%) khá mềm nên trong chế tác kim hoàn thường hợp kim hóa với 7.5% Đồng tạo thành <strong>Bạc Sterling 925</strong> cứng cáp và sáng bóng. Trong lĩnh vực tài chính, Bạc thỏi và đồng xu Bạc 999 (như American Silver Eagle, Canadian Silver Maple Leaf) là kênh trú ẩn chống lạm phát phổ biến toàn cầu.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10 text-xs font-mono">
+                        <div class="bg-white/[0.04] p-2.5 rounded-xl">
+                            <span class="text-silver-400 block">Bạc nguyên chất</span>
+                            <span class="text-silver-50 font-bold">999 Fine Silver</span>
+                        </div>
+                        <div class="bg-white/[0.04] p-2.5 rounded-xl">
+                            <span class="text-silver-400 block">Bạc trang sức chuẩn</span>
+                            <span class="text-silver-50 font-bold">925 Sterling (92.5%)</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-white/[0.04] p-2.5 rounded-xl">
+                            <span class="text-silver-400 block">Nguồn cung chính</span>
+                            <span class="text-ice-300 font-bold">Mexico, Trung Quốc, Peru</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biểu đồ Tương tác Phân Bổ Nhu Cầu Bạc Toàn Cầu -->
+            <div class="rounded-3xl bg-obsidian/80 border border-white/15 p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-mono text-ice-400 uppercase">Cơ Cấu Tiêu Thụ Toàn Cầu (~1.2 Tỷ Ounce/Năm)</span>
+                                <h3 class="text-2xl font-bold text-silver-50 mt-1">Phân Bổ Nhu Cầu Bạc Theo Lĩnh Vực</h3>
+                            </div>
+                            <span class="text-xs text-silver-400">Nhấp vào từng thanh để xem chi tiết</span>
+                        </div>
+
+                        <!-- Các thanh phân bổ tương tác -->
+                        <div class="space-y-4" id="demandBars">
+                            <button type="button" data-sector="industrial" class="demand-bar-btn w-full text-left p-3.5 rounded-2xl bg-white/[0.05] border border-ice-400/40 transition-all">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-silver-50">Công nghiệp, Điện tử & Ô tô (Không gồm Solar)</span>
+                                    <span class="font-mono font-bold text-ice-400">37%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-ice-500 to-ice-300 rounded-full w-[37%]"></div>
+                                </div>
+                            </button>
+
+                            <button type="button" data-sector="solar" class="demand-bar-btn w-full text-left p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-silver-50">Năng lượng mặt trời (Photovoltaics - PV)</span>
+                                    <span class="font-mono font-bold text-emerald-300">20%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 rounded-full w-[20%]"></div>
+                                </div>
+                            </button>
+
+                            <button type="button" data-sector="jewelry" class="demand-bar-btn w-full text-left p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-silver-50">Trang sức & Đồ bạc mỹ nghệ</span>
+                                    <span class="font-mono font-bold text-silver-200">23%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-silver-400 to-silver-50 rounded-full w-[23%]"></div>
+                                </div>
+                            </button>
+
+                            <button type="button" data-sector="investment" class="demand-bar-btn w-full text-left p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-silver-50">Đầu tư vật chất (Bạc thỏi & Tiền xu)</span>
+                                    <span class="font-mono font-bold text-amber-300">20%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-amber-400 to-yellow-200 rounded-full w-[20%]"></div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng phân tích động bên phải -->
+                    <div class="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-slateDeep/90 border border-white/10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice-400/15 text-xs font-mono font-semibold text-ice-300" id="sectorTag">
+                            TỶ TRỌNG: 37% TOÀN CẦU
+                        </div>
+                        <h4 class="text-xl font-bold text-silver-50" id="sectorTitle">
+                            Công Nghiệp, Điện Tử & Ô Tô Điện
+                        </h4>
+                        <p class="text-sm text-silver-300 leading-relaxed" id="sectorDesc">
+                            Chiếm tỷ trọng lớn nhất trong tiêu thụ Bạc toàn cầu (~440 triệu ounce/năm). Sự bùng nổ của trung tâm dữ liệu AI, hạ tầng viễn thông 5G và xe điện (mỗi chiếc EV sử dụng lượng bạc cao gấp 1.5 – 2 lần xe xăng truyền thống) đang tạo ra thâm hụt nguồn cung Bạc vật chất liên tiếp nhiều năm.
+                        </p>
+                        <div class="pt-3 border-t border-white/10 text-xs text-silver-400 flex items-center justify-between">
+                            <span>Vai trò kinh tế kép:</span>
+                            <span class="text-silver-100 font-semibold">Kim loại Quý + Công nghiệp Xanh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/10 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-silver-200 to-silver-500 text-obsidian flex items-center justify-center font-mono font-extrabold text-sm">Ag</span>
+                <span class="text-sm text-silver-400">Bách Khoa Toàn Thư Nguyên Tố Hóa Học • Bạc / Silver (Z = 47)</span>
+            </div>
+            <div class="text-xs text-silver-500">
+                Xây dựng bằng HTML5 Canvas 3D & JavaScript thuần
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT THUẦN: MÔ PHỎNG 3D CANVAS + TƯƠNG TÁC GIAO DIỆN -->
+    <script>
+        (function() {
+            // =========================================================================
+            // 1. HIỆU ỨNG XUẤT HIỆN MƯỢT MÀ KHI CUỘN (IntersectionObserver)
+            // =========================================================================
+            const revealSections = document.querySelectorAll('.reveal-section');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealSections.forEach(section => revealObserver.observe(section));
+
+            // =========================================================================
+            // 2. BIỂU ĐỒ TƯƠNG TÁC PHÂN BỔ NHU CẦU BẠC TOÀN CẦU
+            // =========================================================================
+            const sectorData = {
+                industrial: {
+                    tag: 'TỶ TRỌNG: 37% TOÀN CẦU',
+                    title: 'Công Nghiệp, Điện Tử & Ô Tô Điện',
+                    desc: 'Chiếm tỷ trọng lớn nhất trong tiêu thụ Bạc toàn cầu (~440 triệu ounce/năm). Sự bùng nổ của trung tâm dữ liệu AI, hạ tầng viễn thông 5G và xe điện (mỗi chiếc EV sử dụng lượng bạc cao gấp 1.5 – 2 lần xe xăng truyền thống) đang tạo ra thâm hụt nguồn cung Bạc vật chất liên tiếp.'
+                },
+                solar: {
+                    tag: 'TỶ TRỌNG: 20% TOÀN CẦU (TĂNG TRƯỞNG NHANH NHẤT)',
+                    title: 'Năng Lượng Mặt Trời (Photovoltaics)',
+                    desc: 'Tiêu thụ hơn 230 triệu ounce Bạc mỗi năm. Các thế hệ pin mặt trời hiệu suất cao mới như TOPCon và Heterojunction (HJT) cần lượng keo dẫn điện Bạc nhiều hơn từ 30% đến 80% so với công nghệ PERC cũ để tối ưu hiệu suất chuyển đổi quang điện.'
+                },
+                jewelry: {
+                    tag: 'TỶ TRỌNG: 23% TOÀN CẦU',
+                    title: 'Trang Sức & Đồ Bạc Mỹ Nghệ',
+                    desc: 'Nhu cầu trang sức Bạc 925 (Sterling Silver) và đồ thủ công mỹ nghệ truyền thống đạt khoảng 270 triệu ounce/năm, dẫn đầu bởi thị trường Ấn Độ, châu Âu và Bắc Mỹ nhờ vẻ đẹp trắng sáng sang trọng cùng mức giá dễ tiếp cận hơn Vàng và Bạch kim.'
+                },
+                investment: {
+                    tag: 'TỶ TRỌNG: 20% TOÀN CẦU',
+                    title: 'Đầu Tư Vật Chất (Bạc Thỏi & Tiền Xu)',
+                    desc: 'Khoảng 230–250 triệu ounce Bạc được đúc thành thỏi và tiền xu đầu tư mỗi năm. Nhờ tỷ lệ giá Vàng/Bạc (Gold-Silver Ratio) thường xuyên biến động mạnh, Bạc mang lại đòn bẩy lợi nhuận hấp dẫn cho nhà đầu tư kim loại quý.'
+                }
+            };
+
+            const demandButtons = document.querySelectorAll('.demand-bar-btn');
+            const sectorTag = document.getElementById('sectorTag');
+            const sectorTitle = document.getElementById('sectorTitle');
+            const sectorDesc = document.getElementById('sectorDesc');
+
+            demandButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-sector');
+                    const info = sectorData[key];
+                    if (!info) return;
+
+                    demandButtons.forEach(b => {
+                        b.className = 'demand-bar-btn w-full text-left p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 transition-all';
+                    });
+                    btn.className = 'demand-bar-btn w-full text-left p-3.5 rounded-2xl bg-white/[0.06] border border-ice-400/50 transition-all';
+
+                    sectorTag.textContent = info.tag;
+                    sectorTitle.textContent = info.title;
+                    sectorDesc.textContent = info.desc;
+                });
+            });
+
+            // =========================================================================
+            // 3. MÔ PHỎNG 3D TƯƠNG TÁC BẰNG HTML5 CANVAS & JAVASCRIPT THUẦN
+            // =========================================================================
+            const canvas = document.getElementById('silverCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Trạng thái điều khiển chính
+            let mainMode = 'atom';       // 'atom' (Nguyên tử Ag 47) | 'crystal' (Mạng tinh thể FCC)
+            let crystalSubMode = 'electron'; // 'electron' (Dòng electron tự do) | 'photon' (Phản xạ photon)
+            let isSpinning = true;
+            let showOrbits = true;
+            let speedMultiplier = 1.0;
+            let electricField = 0.65;    // 0.0 -> 1.0
+            let time = 0;
+
+            // Góc xoay 3D & thu phóng
+            let rotX = 0.36;
+            let rotY = 0.48;
+            let zoom = 1.0;
+
+            // Kéo thả chuột / cảm ứng
+            let isDragging = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            // Cấu hình 5 lớp vỏ electron của Bạc (Ag - 47): [2, 8, 18, 18, 1]
+            const shells = [
+                { count: 2,  radius: 44,  tiltX: 0.42,  tiltZ: 0.22,  speed: 1.85, color: '#94a3b8', isValence: false },
+                { count: 8,  radius: 74,  tiltX: -0.52, tiltZ: 0.56,  speed: 1.45, color: '#cbd5e1', isValence: false },
+                { count: 18, radius: 108, tiltX: 0.76,  tiltZ: -0.44, speed: 1.05, color: '#e2e8f0', isValence: false },
+                { count: 18, radius: 144, tiltX: -0.34, tiltZ: -0.68, speed: 0.78, color: '#f8fafc', isValence: false },
+                { count: 1,  radius: 182, tiltX: 0.24,  tiltZ: 0.85,  speed: 0.62, color: '#38bdf8', isValence: true  } // 5s1
+            ];
+
+            // Vệt đuôi phát sáng của electron hóa trị 5s1
+            const valenceTrail = [];
+
+            // Hạt nhân nguyên tử Bạc (47 proton + 61 neutron = 108 nucleon, hiển thị 36 hạt đại diện 3D)
+            const nucleons = [];
+            const nucleonCount = 36;
+            for (let i = 0; i < nucleonCount; i++) {
+                const phi = Math.acos(-1 + (2 * i) / nucleonCount);
+                const theta = Math.sqrt(nucleonCount * Math.PI) * phi;
+                const r = 13 + (i % 3) * 3.2;
+                nucleons.push({
+                    x: r * Math.cos(theta) * Math.sin(phi),
+                    y: r * Math.sin(theta) * Math.sin(phi),
+                    z: r * Math.cos(phi),
+                    isProton: i % 2 === 0
+                });
+            }
+
+            // Cấu trúc mạng tinh thể Lập phương tâm diện (FCC): 8 đỉnh + 6 tâm mặt
+            const unitSize = 105;
+            const fccVertices = [];
+            for (let x of [-1, 1]) {
+                for (let y of [-1, 1]) {
+                    for (let z of [-1, 1]) {
+                        fccVertices.push({ x: x * unitSize, y: y * unitSize, z: z * unitSize });
+                    }
+                }
+            }
+
+            const fccFaces = [
+                { x:  unitSize, y: 0, z: 0 }, { x: -unitSize, y: 0, z: 0 },
+                { x: 0, y:  unitSize, z: 0 }, { x: 0, y: -unitSize, z: 0 },
+                { x: 0, y: 0, z:  unitSize }, { x: 0, y: 0, z: -unitSize }
+            ];
+
+            const cubeEdges = [
+                [0,1], [0,2], [0,4], [1,3], [1,5], [2,3],
+                [2,6], [3,7], [4,5], [4,6], [5,7], [6,7]
+            ];
+
+            // Khởi tạo "biển" khí electron tự do 5s1 chạy qua mạng tinh thể FCC
+            const freeElectrons = [];
+            for (let i = 0; i < 42; i++) {
+                freeElectrons.push({
+                    x: (Math.random() * 2 - 1) * 145,
+                    y: (Math.random() * 2 - 1) * 95,
+                    z: (Math.random() * 2 - 1) * 95,
+                    baseSpeed: 0.7 + Math.random() * 0.8,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            // Khởi tạo các chùm tia Photon ánh sáng tới và bật nảy phản xạ 98% trên bề mặt tinh thể Bạc
+            const photonBeams = [
+                { offsetZ: -55, offsetY: -45, phase: 0.0 },
+                { offsetZ:   0, offsetY: -20, phase: 0.33 },
+                { offsetZ:  55, offsetY: -50, phase: 0.66 },
+                { offsetZ: -28, offsetY:  35, phase: 0.18 },
+                { offsetZ:  32, offsetY:  30, phase: 0.52 }
+            ];
+
+            // Điều chỉnh kích thước Canvas sắc nét theo tỷ lệ điểm ảnh thiết bị (DPR)
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Phép quay điểm 3D quanh trục X và Y
+            function rotate3D(x, y, z, rx, ry) {
+                const x1 = x * Math.cos(ry) - z * Math.sin(ry);
+                const z1 = z * Math.cos(ry) + x * Math.sin(ry);
+                const y2 = y * Math.cos(rx) - z1 * Math.sin(rx);
+                const z2 = z1 * Math.cos(rx) + y * Math.sin(rx);
+                return { x: x1, y: y2, z: z2 };
+            }
+
+            // Chiếu phối cảnh 3D sang màn hình 2D
+            function project(pt, width, height) {
+                const fov = 560;
+                const scale = (fov / (fov + pt.z)) * zoom;
+                return {
+                    x: width / 2 + pt.x * scale,
+                    y: height / 2 + pt.y * scale,
+                    scale: scale,
+                    z: pt.z
+                };
+            }
+
+            // Vẽ khối cầu ánh bạc / xanh băng 3D có đổ bóng phản chiếu
+            function drawSphere(x, y, radius, baseColor, highlightColor) {
+                if (radius <= 0.4) return;
+                const grad = ctx.createRadialGradient(
+                    x - radius * 0.35, y - radius * 0.35, radius * 0.08,
+                    x, y, radius
+                );
+                grad.addColorStop(0, highlightColor);
+                grad.addColorStop(0.55, baseColor);
+                grad.addColorStop(1, '#090b10');
+
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+
+            // -------------------------------------------------------------------------
+            // RENDER CHẾ ĐỘ 1: NGUYÊN TỬ BẠC (47p, 61n • 2-8-18-18-1)
+            // -------------------------------------------------------------------------
+            function renderAtomMode(width, height) {
+                const renderQueue = [];
+
+                // 1. Hạt nhân trung tâm rực sáng
+                nucleons.forEach(n => {
+                    const r = rotate3D(n.x, n.y, n.z, rotX + time * 0.25, rotY + time * 0.35);
+                    const p = project(r, width, height);
+                    renderQueue.push({
+                        z: p.z,
+                        draw: () => {
+                            drawSphere(
+                                p.x, p.y, 5.4 * p.scale,
+                                n.isProton ? '#38bdf8' : '#cbd5e1',
+                                '#f8fafc'
+                            );
+                        }
+                    });
+                });
+
+                // Hào quang hạt nhân
+                const centerProj = project({ x: 0, y: 0, z: 0 }, width, height);
+                const nucGlow = ctx.createRadialGradient(centerProj.x, centerProj.y, 2, centerProj.x, centerProj.y, 52 * zoom);
+                nucGlow.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
+                nucGlow.addColorStop(0.5, 'rgba(248, 250, 252, 0.12)');
+                nucGlow.addColorStop(1, 'rgba(9, 11, 16, 0)');
+                ctx.fillStyle = nucGlow;
+                ctx.beginPath();
+                ctx.arc(centerProj.x, centerProj.y, 52 * zoom, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 2. Các lớp vỏ electron (2, 8, 18, 18, 1)
+                shells.forEach(shell => {
+                    // Vẽ đường quỹ đạo nếu người dùng bật
+                    if (showOrbits) {
+                        ctx.beginPath();
+                        const steps = 72;
+                        for (let i = 0; i <= steps; i++) {
+                            const a = (i / steps) * Math.PI * 2;
+                            const ox = Math.cos(a) * shell.radius;
+                            const oz = Math.sin(a) * shell.radius;
+                            const tilted = rotate3D(ox, 0, oz, shell.tiltX, shell.tiltZ);
+                            const world = rotate3D(tilted.x, tilted.y, tilted.z, rotX, rotY);
+                            const proj = project(world, width, height);
+                            if (i === 0) ctx.moveTo(proj.x, proj.y);
+                            else ctx.lineTo(proj.x, proj.y);
+                        }
+                        ctx.strokeStyle = shell.isValence ? 'rgba(56, 189, 248, 0.45)' : 'rgba(203, 213, 225, 0.14)';
+                        ctx.lineWidth = shell.isValence ? 1.8 : 1;
+                        ctx.stroke();
+                    }
+
+                    // Vẽ các electron trên từng lớp
+                    for (let e = 0; e < shell.count; e++) {
+                        const angle = (e / shell.count) * Math.PI * 2 + time * shell.speed;
+                        const ex = Math.cos(angle) * shell.radius;
+                        const ez = Math.sin(angle) * shell.radius;
+
+                        const tilted = rotate3D(ex, 0, ez, shell.tiltX, shell.tiltZ);
+                        const world = rotate3D(tilted.x, tilted.y, tilted.z, rotX, rotY);
+                        const proj = project(world, width, height);
+
+                        // Lưu vệt đuôi cho electron hóa trị 5s1
+                        if (shell.isValence) {
+                            valenceTrail.push({ x: proj.x, y: proj.y, scale: proj.scale });
+                            if (valenceTrail.length > 22) valenceTrail.shift();
+                        }
+
+                        renderQueue.push({
+                            z: proj.z,
+                            draw: () => {
+                                if (shell.isValence) {
+                                    // Vẽ vệt đuôi năng lượng xanh băng cho 5s1
+                                    for (let t = 0; t < valenceTrail.length; t++) {
+                                        const pt = valenceTrail[t];
+                                        const alpha = (t / valenceTrail.length) * 0.35;
+                                        ctx.beginPath();
+                                        ctx.arc(pt.x, pt.y, 4.5 * pt.scale * (t / valenceTrail.length), 0, Math.PI * 2);
+                                        ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+                                        ctx.fill();
+                                    }
+
+                                    // Hào quang lớn quanh electron hóa trị 5s1
+                                    const rVal = 6.2 * proj.scale;
+                                    ctx.beginPath();
+                                    ctx.arc(proj.x, proj.y, rVal * 2.6, 0, Math.PI * 2);
+                                    ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+                                    ctx.fill();
+
+                                    drawSphere(proj.x, proj.y, rVal, '#38bdf8', '#f8fafc');
+                                } else {
+                                    drawSphere(proj.x, proj.y, 3.4 * proj.scale, shell.color, '#ffffff');
+                                }
+                            }
+                        });
+                    }
+                });
+
+                renderQueue.sort((a, b) => b.z - a.z);
+                renderQueue.forEach(item => item.draw());
+            }
+
+            // -------------------------------------------------------------------------
+            // RENDER CHẾ ĐỘ 2: MẠNG TINH THỂ FCC & DÒNG ELECTRON / PHẢN XẠ PHOTON
+            // -------------------------------------------------------------------------
+            function renderCrystalMode(width, height) {
+                const projVertices = fccVertices.map(v => project(rotate3D(v.x, v.y, v.z, rotX, rotY), width, height));
+                const projFaces = fccFaces.map(f => project(rotate3D(f.x, f.y, f.z, rotX, rotY), width, height));
+
+                // Vẽ lưới cạnh khối lập phương FCC
+                if (showOrbits) {
+                    ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
+                    ctx.lineWidth = 1.5;
+                    cubeEdges.forEach(([i, j]) => {
+                        ctx.beginPath();
+                        ctx.moveTo(projVertices[i].x, projVertices[i].y);
+                        ctx.lineTo(projVertices[j].x, projVertices[j].y);
+                        ctx.stroke();
+                    });
+
+                    // Vẽ đường chéo nối tâm mặt tạo trực quan cấu trúc tâm diện
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+                    ctx.setLineDash([4, 4]);
+                    for (let i = 0; i < projFaces.length; i++) {
+                        for (let j = i + 1; j < projFaces.length; j++) {
+                            const dist = Math.hypot(
+                                fccFaces[i].x - fccFaces[j].x,
+                                fccFaces[i].y - fccFaces[j].y,
+                                fccFaces[i].z - fccFaces[j].z
+                            );
+                            if (dist < unitSize * 1.6) {
+                                ctx.beginPath();
+                                ctx.moveTo(projFaces[i].x, projFaces[i].y);
+                                ctx.lineTo(projFaces[j].x, projFaces[j].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    ctx.setLineDash([]);
+                }
+
+                const renderQueue = [];
+
+                // Thêm 8 ion Ag+ ở đỉnh lập phương
+                projVertices.forEach(p => {
+                    renderQueue.push({
+                        z: p.z,
+                        draw: () => drawSphere(p.x, p.y, 13 * p.scale, '#cbd5e1', '#f8fafc')
+                    });
+                });
+
+                // Thêm 6 ion Ag+ ở tâm mặt lập phương
+                projFaces.forEach(p => {
+                    renderQueue.push({
+                        z: p.z,
+                        draw: () => drawSphere(p.x, p.y, 15 * p.scale, '#e2e8f0', '#ffffff')
+                    });
+                });
+
+                if (crystalSubMode === 'electron') {
+                    // MÔ PHỎNG KHÍ ELECTRON TỰ DO 5s1 CHẠY THÀNH DÒNG ĐIỆN QUA MẠNG TINH THỂ
+                    const flowSpeed = electricField * 4.8;
+                    freeElectrons.forEach(el => {
+                        // Di chuyển dọc theo trục X của mạng tinh thể dưới tác dụng điện trường
+                        el.x += (0.15 + flowSpeed * el.baseSpeed) * 0.9;
+                        if (el.x > 155) el.x = -155;
+
+                        // Dao động nhiệt nhẹ quanh quỹ đạo
+                        const wy = el.y + Math.sin(time * 3 + el.phase) * (6 - electricField * 3);
+                        const wz = el.z + Math.cos(time * 2.7 + el.phase) * (6 - electricField * 3);
+
+                        const pHead = project(rotate3D(el.x, wy, wz, rotX, rotY), width, height);
+                        const tailLength = 8 + electricField * 26;
+                        const pTail = project(rotate3D(el.x - tailLength, wy, wz, rotX, rotY), width, height);
+
+                        renderQueue.push({
+                            z: pHead.z,
+                            draw: () => {
+                                // Vệt dòng điện xanh băng khi điện trường tăng
+                                if (electricField > 0.05) {
+                                    const grad = ctx.createLinearGradient(pTail.x, pTail.y, pHead.x, pHead.y);
+                                    grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+                                    grad.addColorStop(1, 'rgba(56, 189, 248, 0.75)');
+                                    ctx.beginPath();
+                                    ctx.moveTo(pTail.x, pTail.y);
+                                    ctx.lineTo(pHead.x, pHead.y);
+                                    ctx.strokeStyle = grad;
+                                    ctx.lineWidth = 2.4 * pHead.scale;
+                                    ctx.stroke();
+                                }
+                                drawSphere(pHead.x, pHead.y, 3.8 * pHead.scale, '#38bdf8', '#f8fafc');
+                            }
+                        });
+                    });
+                } else {
+                    // MÔ PHỎNG PHẢN XẠ PHOTON QUANG HỌC (~98%) TRÊN BỀ MẶT TINH THỂ BẠC
+                    const mirrorPlaneX = -unitSize; // Mặt phẳng phản xạ phía trước của khối lập phương
+
+                    photonBeams.forEach(beam => {
+                        const cycle = (time * 0.55 + beam.phase) % 1;
+                        // Tia tới đi từ (-260, offsetY - 90, offsetZ) chạm vào mặt phản xạ tại (mirrorPlaneX, offsetY, offsetZ)
+                        // Sau đó bật nảy phản xạ gương ra (-260, offsetY + 90, offsetZ)
+                        const startPt = { x: -260, y: beam.offsetY - 85, z: beam.offsetZ };
+                        const hitPt   = { x: mirrorPlaneX, y: beam.offsetY, z: beam.offsetZ };
+                        const endPt   = { x: -260, y: beam.offsetY + 85, z: beam.offsetZ };
+
+                        const pStart = project(rotate3D(startPt.x, startPt.y, startPt.z, rotX, rotY), width, height);
+                        const pHit   = project(rotate3D(hitPt.x, hitPt.y, hitPt.z, rotX, rotY), width, height);
+                        const pEnd   = project(rotate3D(endPt.x, endPt.y, endPt.z, rotX, rotY), width, height);
+
+                        // Vị trí hạt photon đang bay
+                        let curPt;
+                        if (cycle < 0.5) {
+                            const t = cycle * 2;
+                            curPt = {
+                                x: startPt.x + (hitPt.x - startPt.x) * t,
+                                y: startPt.y + (hitPt.y - startPt.y) * t,
+                                z: startPt.z + (hitPt.z - startPt.z) * t
+                            };
+                        } else {
+                            const t = (cycle - 0.5) * 2;
+                            curPt = {
+                                x: hitPt.x + (endPt.x - hitPt.x) * t,
+                                y: hitPt.y + (endPt.y - hitPt.y) * t,
+                                z: hitPt.z + (endPt.z - hitPt.z) * t
+                            };
+                        }
+                        const pPhoton = project(rotate3D(curPt.x, curPt.y, curPt.z, rotX, rotY), width, height);
+
+                        renderQueue.push({
+                            z: pPhoton.z,
+                            draw: () => {
+                                // Đường dẫn tia tới & tia phản xạ
+                                ctx.beginPath();
+                                ctx.moveTo(pStart.x, pStart.y);
+                                ctx.lineTo(pHit.x, pHit.y);
+                                ctx.lineTo(pEnd.x, pEnd.y);
+                                ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
+                                ctx.lineWidth = 1.5;
+                                ctx.stroke();
+
+                                // Điểm lóe sáng tại vị trí va chạm phản xạ
+                                ctx.beginPath();
+                                ctx.arc(pHit.x, pHit.y, 7 * pHit.scale, 0, Math.PI * 2);
+                                ctx.fillStyle = 'rgba(248, 250, 252, 0.35)';
+                                ctx.fill();
+
+                                // Hạt Photon rực sáng
+                                ctx.beginPath();
+                                ctx.arc(pPhoton.x, pPhoton.y, 9 * pPhoton.scale, 0, Math.PI * 2);
+                                ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+                                ctx.fill();
+                                drawSphere(pPhoton.x, pPhoton.y, 4.5 * pPhoton.scale, '#f8fafc', '#38bdf8');
+                            }
+                        });
+                    });
+                }
+
+                // Sắp xếp chiều sâu (Painter's Algorithm)
+                renderQueue.sort((a, b) => b.z - a.z);
+                renderQueue.forEach(item => item.draw());
+            }
+
+            // Vòng lặp hoạt ảnh chính 60fps
+            function animate() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const width = rect.width;
+                const height = rect.height;
+
+                ctx.clearRect(0, 0, width, height);
+
+                // Lưới tọa độ nền tinh tế
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+                ctx.lineWidth = 1;
+                const gridStep = 44;
+                for (let x = 0; x < width; x += gridStep) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+
+                if (isSpinning && !isDragging) {
+                    time += 0.016 * speedMultiplier;
+                    rotY += 0.0035 * speedMultiplier;
+                } else {
+                    // Duy trì chuyển động hạt ngay cả khi tạm dừng xoay góc nhìn
+                    time += 0.012 * speedMultiplier;
+                }
+
+                if (mainMode === 'atom') {
+                    renderAtomMode(width, height);
+                } else {
+                    renderCrystalMode(width, height);
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // =========================================================================
+            // 4. SỰ KIỆN TƯƠNG TÁC CHUỘT, CẢM ỨNG & NÚT ĐIỀU KHIỂN
+            // =========================================================================
+            function startDrag(x, y) {
+                isDragging = true;
+                lastX = x;
+                lastY = y;
+            }
+
+            function moveDrag(x, y) {
+                if (!isDragging) return;
+                const dx = x - lastX;
+                const dy = y - lastY;
+                rotY += dx * 0.008;
+                rotX += dy * 0.008;
+                lastX = x;
+                lastY = y;
+            }
+
+            function endDrag() {
+                isDragging = false;
+            }
+
+            canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+            window.addEventListener('mouseup', endDrag);
+
+            canvas.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', e => {
+                if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', endDrag);
+
+            canvas.addEventListener('wheel', e => {
+                e.preventDefault();
+                zoom += e.deltaY * -0.001;
+                zoom = Math.min(Math.max(0.55, zoom), 2.1);
+            }, { passive: false });
+
+            // Chuyển đổi Chế độ 1 (Nguyên tử) và Chế độ 2 (Tinh thể FCC)
+            const btnModeAtom = document.getElementById('btn-mode-atom');
+            const btnModeCrystal = document.getElementById('btn-mode-crystal');
+            const simBadge = document.getElementById('sim-badge');
+            const controlsAtom = document.getElementById('controls-atom');
+            const controlsCrystal = document.getElementById('controls-crystal');
+            const panelAtomInfo = document.getElementById('panel-atom-info');
+            const panelCrystalInfo = document.getElementById('panel-crystal-info');
+            const btnToggleOrbits = document.getElementById('btn-toggle-orbits');
+
+            btnModeAtom.addEventListener('click', () => {
+                mainMode = 'atom';
+                btnModeAtom.className = 'px-4 py-2.5 rounded-lg text-xs font-bold bg-gradient-to-r from-silver-50 to-ice-300 text-obsidian shadow transition-all';
+                btnModeCrystal.className = 'px-4 py-2.5 rounded-lg text-xs font-semibold text-silver-300 hover:text-silver-50 transition-all';
+                simBadge.textContent = 'MÔ HÌNH NGUYÊN TỬ BẠC (47p, 61n • 2-8-18-18-1)';
+                controlsAtom.classList.remove('hidden');
+                controlsCrystal.classList.add('hidden');
+                panelAtomInfo.classList.remove('hidden');
+                panelCrystalInfo.classList.add('hidden');
+                btnToggleOrbits.textContent = showOrbits ? 'Ẩn quỹ đạo' : 'Hiện quỹ đạo';
+            });
+
+            btnModeCrystal.addEventListener('click', () => {
+                mainMode = 'crystal';
+                btnModeCrystal.className = 'px-4 py-2.5 rounded-lg text-xs font-bold bg-gradient-to-r from-silver-50 to-ice-300 text-obsidian shadow transition-all';
+                btnModeAtom.className = 'px-4 py-2.5 rounded-lg text-xs font-semibold text-silver-300 hover:text-silver-50 transition-all';
+                simBadge.textContent = crystalSubMode === 'electron'
+                    ? 'TINH THỂ FCC: DÒNG ELECTRON TỰ DO 5s¹'
+                    : 'TINH THỂ FCC: PHẢN XẠ PHOTON QUANG HỌC (~98%)';
+                controlsCrystal.classList.remove('hidden');
+                controlsAtom.classList.add('hidden');
+                panelCrystalInfo.classList.remove('hidden');
+                panelAtomInfo.classList.add('hidden');
+                btnToggleOrbits.textContent = showOrbits ? 'Ẩn lưới FCC' : 'Hiện lưới FCC';
+            });
+
+            // Nút phụ trong Chế độ 2: Dòng Electron vs Phản Xạ Photon
+            const submodeElectron = document.getElementById('submode-electron');
+            const submodePhoton = document.getElementById('submode-photon');
+            const efieldSliderGroup = document.getElementById('efield-slider-group');
+
+            submodeElectron.addEventListener('click', () => {
+                crystalSubMode = 'electron';
+                submodeElectron.className = 'px-2.5 py-1 rounded-md bg-ice-400 text-obsidian font-bold transition-all';
+                submodePhoton.className = 'px-2.5 py-1 rounded-md text-silver-300 hover:text-white font-medium transition-all';
+                efieldSliderGroup.classList.remove('hidden');
+                simBadge.textContent = 'TINH THỂ FCC: DÒNG ELECTRON TỰ DO 5s¹';
+            });
+
+            submodePhoton.addEventListener('click', () => {
+                crystalSubMode = 'photon';
+                submodePhoton.className = 'px-2.5 py-1 rounded-md bg-ice-400 text-obsidian font-bold transition-all';
+                submodeElectron.className = 'px-2.5 py-1 rounded-md text-silver-300 hover:text-white font-medium transition-all';
+                efieldSliderGroup.classList.add('hidden');
+                simBadge.textContent = 'TINH THỂ FCC: PHẢN XẠ PHOTON QUANG HỌC (~98%)';
+            });
+
+            // Nút Tạm dừng xoay, Đặt lại góc nhìn, Ẩn/Hiện quỹ đạo
+            const btnToggleSpin = document.getElementById('btn-toggle-spin');
+            btnToggleSpin.addEventListener('click', () => {
+                isSpinning = !isSpinning;
+                btnToggleSpin.textContent = isSpinning ? 'Tạm dừng xoay' : 'Tiếp tục xoay';
+            });
+
+            document.getElementById('btn-reset-view').addEventListener('click', () => {
+                rotX = 0.36;
+                rotY = 0.48;
+                zoom = 1.0;
+            });
+
+            btnToggleOrbits.addEventListener('click', () => {
+                showOrbits = !showOrbits;
+                if (mainMode === 'atom') {
+                    btnToggleOrbits.textContent = showOrbits ? 'Ẩn quỹ đạo' : 'Hiện quỹ đạo';
+                } else {
+                    btnToggleOrbits.textContent = showOrbits ? 'Ẩn lưới FCC' : 'Hiện lưới FCC';
+                }
+            });
+
+            // Thanh trượt tốc độ quay & Điện trường
+            const speedSlider = document.getElementById('speedSlider');
+            const speedValue = document.getElementById('speedValue');
+            speedSlider.addEventListener('input', e => {
+                speedMultiplier = parseFloat(e.target.value);
+                speedValue.textContent = speedMultiplier.toFixed(1) + '×';
+            });
+
+            const efieldSlider = document.getElementById('efieldSlider');
+            const efieldValue = document.getElementById('efieldValue');
+            efieldSlider.addEventListener('input', e => {
+                const val = parseInt(e.target.value, 10);
+                electricField = val / 100;
+                efieldValue.textContent = val + '%';
+            });
+
+            // Khởi chạy hoạt ảnh khi trang tải hoàn tất
+            window.addEventListener('load', () => {
+                resizeCanvas();
+                animate();
+            });
+        })();
+    </script>
+</body>
+</html>
